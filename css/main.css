@@ -117,7 +117,8 @@ a,
 h2 a,
 nav ul li a,
 #contact-me a,
-p a {
+p a,
+#projects h3 a {
   text-decoration: none;
   color: var(--yellow-l);
   transition: 0.5s color ease-in-out;
@@ -127,7 +128,8 @@ a:hover,
 figure img:hover,
 h2 a:hover,
 #contact-me a:hover,
-p a:hover {
+p a:hover, 
+#projects h3 a:hover {
   color: var(--yellow-m);
   text-decoration: none;
 }
@@ -187,7 +189,7 @@ figure img {
 /********** GENERAL FONT INFO  ****/
 
 h3,
-#port-h3 {
+.port-h3 {
   font-size: 1.6rem !important;
   text-align: center !important;
   font-family: "Source Code Pro", sans-serif !important;
@@ -352,19 +354,15 @@ figure a {
 
 #projects {
   background-color: #161c31;
+  text-align: center;
 }
 
 #projects h3 {
-  text-align: center;
+  margin-bottom: 1rem;
 }
 
-#projects h2 {
-  text-align: center;
-  color: var(--yellow-l);
-}
-
-#projects h2:hover {
-  color: var(--yellow-m);
+#projects h3 a {
+  font-size: 1.5rem;
 }
 
 #projects .content-wrapper {
@@ -492,7 +490,7 @@ footer .social-icons{
   margin-bottom: 10px;
   width: 40px;
   height: 40px;
-  z-index: 100;
+  z-index: 3;
   display: none;
   text-decoration: none;
   color: var(--white);
@@ -505,6 +503,7 @@ footer .social-icons{
   background-repeat: no-repeat;
   background-position: center center;
   transition: 0.5s background-color ease-in-out;
+  opacity: 0.8;
 }
 
 .back-to-top:hover,
@@ -620,7 +619,8 @@ footer .social-icons{
   /********** TAB GENERAL FONT INFO  ****/
 
   h3,
-  #port-h3 {
+  .port-h3,
+  #projects h3 a {
     font-size: 2rem !important;
   }
 
@@ -754,7 +754,7 @@ footer .social-icons{
   /******* DESK FONTS ************/
 
   h3,
-  #port-h3 {
+  .port-h3 {
     font-size: 2.5rem !important;
   }
 

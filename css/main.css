@@ -491,34 +491,30 @@ footer .social-icons{
   width: 40px;
   height: 40px;
   z-index: 3;
-  display: none;
+  display: flex;             /* Centered the icon inside the box */
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
-  color: var(--white);
-  /*Creates the colored box around the arrow (optional) */
-  background-color: var(--yellow-m);
-  /* Arrow */
-  background-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/259273/up-arrow2.svg");
-  /* Arrow size */
-  background-size: 40% auto;
-  background-repeat: no-repeat;
-  background-position: center center;
-  transition: 0.5s background-color ease-in-out;
+  background-color: var(--yellow-l);
+  color: #000000; /* EDIT ARROW COLOR HERE*/
+  font-size: 16px; /* EDIT ARROW SIZE HERE */
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
   opacity: 0.8;
 }
 
 .back-to-top:hover,
 .back-to-top:focus {
-  background-color: var(--yellow-f);
-  color: #646363;
+  background-color: var(--yellow-m); /* Light yellow background */
+  color: #000000;
 }
 
-/*This is hides the Back to Top text in the link, but keeps it for accessibility purposes */
+/* Hides text visually for screen readers */
 .visually-hidden {
   position: absolute !important;
   height: 1px;
   width: 1px;
   overflow: hidden;
-  clip: rect(1px 1px 1px 1px); /* IE6, IE7 */
+  clip: rect(1px 1px 1px 1px);
 }
 
 /* ==========================================================================

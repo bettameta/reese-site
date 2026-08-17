@@ -138,6 +138,32 @@ figure img:hover {
   border: 5px solid var(--yellow-m);
 }
 
+/* Styles any element when focused via keyboard */
+a:focus-visible {
+  outline: 3px solid #ed1414; /* High-contrast outline */
+  outline-offset: 2px;        /* Spacing between element and ring */
+}
+
+/* 1. Prevent figure elements from clipping the focus outline */
+figure {
+  margin: 0;
+  overflow: visible !important;
+}
+/* 2. Force image links to be block elements so the focus box hugs the image properly */
+figure a {
+  display: block !important;
+  outline: none;
+}
+/* 3. Apply the red focus outline directly to image links */
+figure a:focus-visible {
+  outline: 3px solid #ed1414 !important;
+  outline-offset: 4px !important;
+}
+/* 4. Alternative fallback if outline still gets clipped by a parent container */
+figure a:focus-visible img {
+  box-shadow: 0 0 0 4px #ed1414 !important;
+}
+
 nav ul li a:hover {
   color: var(--yellow-l);
 }
@@ -332,7 +358,7 @@ h2 {
 }
 
 #sites .divider {
-  background-color: var(--yellow-l);
+  background-color: #646363;
   height: 3px;
   width: 90%;
 }

@@ -16,7 +16,7 @@ The resume is a tagged, accessible PDF with real headings, a logical reading ord
 
 ## Featured project
 
-**[WordPress Site Monitor] Private Project **
+**[WordPress Site Monitor] Private Project To see a walkthrough, email me. **
 
 A Node.js tool that checks uptime, speed, and SSL certificates, then sends alerts to Slack. It runs on free services and replaced a paid monitoring tool.
 

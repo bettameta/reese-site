@@ -140,8 +140,9 @@ figure img:hover {
 
 /* Styles any element when focused via keyboard */
 a:focus-visible {
-  outline: 3px solid #ed1414; /* High-contrast outline */
-  outline-offset: 2px;        /* Spacing between element and ring */
+  outline: 3px solid #fff;    /* Light outer ring */
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #000; /* Dark inner ring, so it shows on any background */
 }
 
 /* 1. Prevent figure elements from clipping the focus outline */
@@ -154,14 +155,45 @@ figure a {
   display: block !important;
   outline: none;
 }
-/* 3. Apply the red focus outline directly to image links */
+/* 3. Apply the focus outline directly to image links */
 figure a:focus-visible {
-  outline: 3px solid #ed1414 !important;
-  outline-offset: 4px !important;
+  outline: 3px solid #fff !important;
+  outline-offset: 3px !important;
 }
-/* 4. Alternative fallback if outline still gets clipped by a parent container */
-figure a:focus-visible img {
-  box-shadow: 0 0 0 4px #ed1414 !important;
+
+/* Underline links inside paragraphs so they don't rely on color alone */
+#sites article p a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  padding: 10px 16px;
+  background-color: var(--yellow-l);
+  color: #000;
+  font-weight: bold;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.skip-link:hover {
+  color: #000;
+}
+
+main:focus {
+  outline: none;
 }
 
 nav ul li a:hover {
@@ -187,7 +219,7 @@ footer a {
 /** HERO BACKGROUND IMAGE 
 Image by Danny Meneses via Pexels **/
 .hero-area {
-  background: url(/img/hero-computer.webp), center no-repeat;
+  background: url(../img/hero-computer.webp), center no-repeat;
   background-blend-mode: overlay;
   background-size: cover;
   width: 100%;
@@ -196,8 +228,8 @@ Image by Danny Meneses via Pexels **/
 /** ABOUT ME BACKGROUND IMAGE **/
 
 #about-me {
-  background-image: linear-gradient(rgba(0, 9, 14, 0.6), rgba(0, 9, 14, 0.2)),
-    url(/img/about-me.webp);
+  background-image: linear-gradient(rgba(0, 9, 14, 0.6), rgba(0, 9, 14, 0.4)),
+    url(../img/about-me.webp);
   background-size: cover;
   width: 100%;
 }
@@ -252,11 +284,14 @@ header .content-wrapper {
   padding: 0 5%;
 }
 
-header h2 {
+header .site-name {
+  display: block;
   color: var(--yellow-m);
   font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1.4;
   text-align: center;
-  margin-bottom: 0;
+  margin: 0.83em 0 0;
 }
 
 header div p {
@@ -357,6 +392,14 @@ h2 {
   margin-bottom: 0;
 }
 
+/* Project titles */
+#sites h3 {
+  font-family: inherit !important;
+  font-size: 1.5rem !important;
+  text-align: left !important;
+  margin: 0.83em 0 0;
+}
+
 #sites .divider {
   background-color: #646363;
   height: 3px;
@@ -384,11 +427,9 @@ figure a {
 }
 
 #projects h3 {
+  font-size: 1.5rem !important;
+  color: var(--yellow-l);
   margin-bottom: 1rem;
-}
-
-#projects h3 a {
-  font-size: 1.5rem;
 }
 
 #projects .content-wrapper {
@@ -411,6 +452,11 @@ figure a {
 #about-me .content-wrapper {
     padding: 3% 5%;  
   }
+
+#about-me h2 {
+  color: var(--white);
+  margin: 1em 0;
+}
 
 #about-me p {
   display: flex;
@@ -480,7 +526,7 @@ footer .contact {
 }
 
 footer .content-wrapper {
-  padding: 3% 5% 2%;
+  padding: 3% 5% 0;
   margin: 0;
 }
 
@@ -496,9 +542,14 @@ footer .social-icons{
   width: 100%;
 }
 
-.copyright h4 {
+.copyright p {
+  display: block;
+  margin: 1.33em 0;
+  padding: 0;
   text-align: center;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  line-height: 1.4;
   color: var(--white);
 }
 
@@ -657,7 +708,7 @@ footer .social-icons{
     width: 95%;
   }
 
-  header h2 {
+  header .site-name {
     font-size: 2.9rem;
   }
 
@@ -692,7 +743,8 @@ footer .social-icons{
     margin: 5% 0;
   }
 
-  #sites h2 {
+  #sites h2,
+  #sites h3 {
     margin: 0 0 -3% 0;
   }
 
@@ -784,7 +836,7 @@ footer .social-icons{
     font-size: 4.5rem;
   }
 
-  header h2 {
+  header .site-name {
     font-size: 3.5rem;
   }
 
